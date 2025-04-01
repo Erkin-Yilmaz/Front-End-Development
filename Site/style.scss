@@ -1,0 +1,131 @@
+// Variabelen voor kleuren
+$primary-color: #a76d6d;
+$secondary-color: #d6c9c9;
+$background-color: rgb(194, 194, 194);
+$text-color: black; // Ensuring text is always black
+
+// Variabelen voor tekstgroottes
+$font-size-large: 18px;
+$font-size-medium: 16px;
+$font-size-small: 14px;
+
+// Algemene stijlen
+header {
+  background-color: $background-color;
+  padding: 10px 0;
+
+  nav {
+    position: relative;
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: $text-color;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+
+      li a {
+        text-decoration: none;
+        color: $text-color;
+        font-weight: bold;
+
+        &:hover {
+          color: darkgray;
+        }
+      }
+    }
+  }
+}
+
+// Standaard secties
+section {
+  background-color: $secondary-color;
+  padding: 2px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+
+p {
+    font-size: 24px; // Increased font size for larger text
+    color: $text-color;
+}
+}
+
+// Media Queries - Alleen de <p> tag verkleinen
+@media (max-width: 768px) {
+  nav .menu-toggle {
+    display: block;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    right: 0;
+    background-color: $primary-color;
+    z-index: 1000;
+
+    &.active {
+      display: flex;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+  }
+
+  section {
+    p {
+      font-size: $font-size-small; // Maak de p-tag kleiner bij kleinere schermen
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  section {
+    p {
+      font-size: $font-size-medium;
+    }
+  }
+}
+
+// Over Mij sectie
+#over-mij {
+  article {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    img {
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+// Footer
+footer {
+  background-color: $background-color;
+  text-align: center;
+  padding: 10px 0;
+  position: relative;
+}
