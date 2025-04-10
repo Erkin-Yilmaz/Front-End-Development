@@ -2,7 +2,7 @@
 $primary-color: #a76d6d;
 $secondary-color: #d6c9c9;
 $background-color: rgb(194, 194, 194);
-$text-color: black; // Ensuring text is always black
+$text-color: black;
 
 // Variabelen voor tekstgroottes
 $font-size-large: 18px;
@@ -18,12 +18,17 @@ header {
     position: relative;
 
     .menu-toggle {
-      display: none;
-      background: none;
+      background-color: $primary-color;
+      color: white;
       border: none;
-      font-size: 18px;
+      font-size: $font-size-large;
       cursor: pointer;
-      color: $text-color;
+      padding: 10px 15px;
+      border-radius: 5px;
+
+      &:hover {
+        background-color: lighten($primary-color, 10%);
+      }
     }
 
     ul {
@@ -46,6 +51,13 @@ header {
   }
 }
 
+// Verberg de toggle knop op grotere schermen
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+}
+
 // Standaard secties
 section {
   background-color: $secondary-color;
@@ -54,48 +66,45 @@ section {
   text-align: center;
   margin-bottom: 20px;
 
-p {
-    font-size: 24px; // Increased font size for larger text
+  p {
+    font-size: 24px;
     color: $text-color;
-}
+  }
 }
 
-// Media Queries - Alleen de <p> tag verkleinen
+// Media Queries - mobiel gedrag
 @media (max-width: 768px) {
-  nav .menu-toggle {
-    display: block;
-  }
-
-  nav ul {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 50px;
-    left: 0;
-    right: 0;
-    background-color: $primary-color;
-    z-index: 1000;
-
-    &.active {
-      display: flex;
+  nav {
+    .menu-toggle {
+      display: block;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1100;
     }
 
-    li {
-      margin: 5px 0;
-    }
-  }
+    ul {
+      flex-direction: column;
+      position: absolute;
+      top: 50px;
+      left: 0;
+      right: 0;
+      background-color: $primary-color;
+      z-index: 1000;
+      padding: 10px 0;
+      text-align: center;
 
-  section {
-    p {
-      font-size: $font-size-small; // Maak de p-tag kleiner bij kleinere schermen
-    }
-  }
-}
+      &.hidden {
+        display: none;
+      }
 
-@media (max-width: 1024px) {
-  section {
-    p {
-      font-size: $font-size-medium;
+      &.active {
+        display: flex;
+      }
+
+      li {
+        margin: 5px 0;
+      }
     }
   }
 }
@@ -128,4 +137,44 @@ footer {
   text-align: center;
   padding: 10px 0;
   position: relative;
+}
+
+// Programmeertalen sectie
+#programeer-talen {
+  h2 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0;
+  }
+
+  li {
+    margin-bottom: 5px;
+    font-size: $font-size-medium;
+    list-style-position: outside;
+  }
+
+  @media (max-width: 768px) {
+    ul {
+      padding-left: 15px;
+    }
+
+    li {
+      font-size: $font-size-small;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    ul {
+      padding-left: 18px;
+    }
+
+    li {
+      font-size: $font-size-medium;
+    }
+  }
 }

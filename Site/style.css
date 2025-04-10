@@ -6,12 +6,16 @@ header nav {
   position: relative;
 }
 header nav .menu-toggle {
-  display: none;
-  background: none;
+  background-color: #a76d6d;
+  color: white;
   border: none;
   font-size: 18px;
   cursor: pointer;
-  color: black;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+header nav .menu-toggle:hover {
+  background-color: rgb(186.1794871795, 140.8205128205, 140.8205128205);
 }
 header nav ul {
   list-style: none;
@@ -29,6 +33,11 @@ header nav ul li a:hover {
   color: darkgray;
 }
 
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+}
 section {
   background-color: #d6c9c9;
   padding: 2px;
@@ -44,9 +53,12 @@ section p {
 @media (max-width: 768px) {
   nav .menu-toggle {
     display: block;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1100;
   }
   nav ul {
-    display: none;
     flex-direction: column;
     position: absolute;
     top: 50px;
@@ -54,20 +66,17 @@ section p {
     right: 0;
     background-color: #a76d6d;
     z-index: 1000;
+    padding: 10px 0;
+    text-align: center;
+  }
+  nav ul.hidden {
+    display: none;
   }
   nav ul.active {
     display: flex;
   }
   nav ul li {
     margin: 5px 0;
-  }
-  section p {
-    font-size: 14px;
-  }
-}
-@media (max-width: 1024px) {
-  section p {
-    font-size: 16px;
   }
 }
 #over-mij article {
@@ -92,6 +101,37 @@ footer {
   text-align: center;
   padding: 10px 0;
   position: relative;
+}
+
+#programeer-talen h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+#programeer-talen ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+#programeer-talen li {
+  margin-bottom: 5px;
+  font-size: 16px;
+  list-style-position: outside;
+}
+@media (max-width: 768px) {
+  #programeer-talen ul {
+    padding-left: 15px;
+  }
+  #programeer-talen li {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1024px) {
+  #programeer-talen ul {
+    padding-left: 18px;
+  }
+  #programeer-talen li {
+    font-size: 16px;
+  }
 }
 
 /*# sourceMappingURL=style.css.map */

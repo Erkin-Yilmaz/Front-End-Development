@@ -9,58 +9,70 @@
 <body>
     <header>
         <nav>
-            <button class="menu-toggle" aria-label="Toggle menu">Menu</button>
-            <ul>
-                <li><a href="#over-mij">Over Mij</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#werkervaring">Werkervaring & Opleiding</a></li>
-            </ul>
+          <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+          <ul>
+            <li><a href="#over-mij">Over Mij</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#werkervaring">Werkervaring & Opleiding</a></li>
+            <li><a href="#programeer-talen">Programmeertalen</a></li>
+          </ul>
         </nav>
-    </header>
+      </header>
+      
 
     <main>
         <section id="over-mij">
             <h2>Over Mij</h2>
             <article>
                 <img src="img/4313e1a3-577d-4c6b-b6f1-6bb47f965e17(2).jpg" alt="Profielfoto">
-                <p>Li Europan lingues es membres del sam familie. Lor separat existentie es un myth. <br> Por scientie, musica, sport etc, litot Europa usa li sam vocabular. <br> 
-                    Li lingues differe solmen in li grammatica, li pronunciation e li plu commun vocabules. <br>
-                    Omnicos directe al desirabilite de un nov lingua franca: On refusa continuar payar custosi traductores. <br>
-                    At solmen va esser necessi far uniform grammatica, pronunciation e plu sommun paroles. <br>
-                    Ma quande lingues coalesce, li grammatica del resultant lingue es plu simplic e regulari quam ti del coalescent lingues. <br>
-                    Li nov lingua franca va esser plu simplic e regulari quam li existent Europan lingues. <br>
-                    It va esser tam simplic quam Occidental in fact, it va esser Occidental. A un</p>
+                <p>Hallo, welkom bij mijn Portfolio mijn naam is Erkin. <br>
+                Ik ben student software developer bij Techniek college Rotterdam. <br>
+                Ik ben 17 jaar oud en ik ben geboren in Nederland, zelf spreek ik Nederlands, Turks en Engels <br>
+                Hier vind je mijn contact gegevens en de projecten waaraan ik heb gewerkt </p>
             </article>
         </section>
 
         <section id="contact">
             <h2>Contact</h2>
-            <p>Email: voorbeeld@email.com</p>
-            <p>Telefoon: 06-12345678</p>
+            <p>Email: yilmazerkinumut@gmail.com</p>
+            <p>Telefoonnummer: 0621319991</p>
+            <p>Github:  <a href="https://github.com/Erkin-Yilmaz">Mijn Github</a></p>
         </section>
 
         <section id="werkervaring">
             <h2>Werkervaring & Opleiding</h2>
             <article class="werk">
                 <h3>Werkervaring</h3>
-                <p>Li Europan lingues es membres del sam familie. Lor separat existentie es un myth. <br> Por scientie, musica, sport etc, litot Europa usa li sam vocabular. <br> 
-                    Li lingues differe solmen in li grammatica, li pronunciation e li plu commun vocabules. <br>
-                    Omnicos directe al desirabilite de un nov lingua franca: On refusa continuar payar custosi traductores. <br>
-                    At solmen va esser necessi far uniform grammatica, pronunciation e plu sommun paroles. <br>
-                    Ma quande lingues coalesce, li grammatica del resultant lingue es plu simplic e regulari quam ti del coalescent lingues. <br>
-                    Li nov lingua franca va esser plu simplic e regulari quam li existent Europan lingues. <br>
-                    It va esser tam simplic quam Occidental in fact, it va esser Occidental. A un</p>
+                <p>Geen werkervaring</p>
             </article>
             <article class="opleiding">
                 <h3>Opleiding</h3>
-                <p>Li Europan lingues es membres del sam familie. Lor separat existentie es un myth. <br> Por scientie, musica, sport etc, litot Europa usa li sam vocabular. <br> 
-                    Li lingues differe solmen in li grammatica, li pronunciation e li plu commun vocabules. <br>
-                    Omnicos directe al desirabilite de un nov lingua franca: On refusa continuar payar custosi traductores. <br>
-                    At solmen va esser necessi far uniform grammatica, pronunciation e plu sommun paroles. <br>
-                    Ma quande lingues coalesce, li grammatica del resultant lingue es plu simplic e regulari quam ti del coalescent lingues. <br>
-                    Li nov lingua franca va esser plu simplic e regulari quam li existent Europan lingues. <br>
-                    It va esser tam simplic quam Occidental in fact, it va esser Occidental. A un</p>
-            </article>
+                <p>
+                    <li>Rotterdam Vakcollege De Hef 2020 - jun 2024 diploma behaald</li>
+                    <li>Techniek College Rotterdam MBO-4 sep 2024 - Heden</li>
+                </p>
+             </article>
+
+            <article class="projecte">
+                <h3>Projecten</h3>
+                <p>
+                    <li>Webshop CRUD</li>
+                    <li>login en registratiepagina</li>
+                    
+                </p>
+        </section>
+
+
+        <section id="programeer-talen">
+            <h2>Programmeertalen</h2>
+        
+
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>PHP</li>
+            <li>MySQL</li>
+        
         </section>
     </main>
 
@@ -68,18 +80,22 @@
         <p>© 2025 Mijn Portfolio</p>
     </footer>
 
-
-    <script>
- document.addEventListener("DOMContentLoaded", function () {
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navMenu = document.querySelector("nav ul");
-
-    menuToggle.addEventListener("click", function () {
-        const isActive = navMenu.classList.toggle("active");
-        menuToggle.setAttribute("aria-expanded", isActive);
-    });
-});
-
-    </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navMenu = document.querySelector("nav ul");
+      
+        // Start hidden
+        navMenu.classList.add("hidden");
+      
+        menuToggle.addEventListener("click", function () {
+          const isVisible = navMenu.classList.toggle("active");
+          navMenu.classList.toggle("hidden", !isVisible); // hide if not active
+          menuToggle.setAttribute("aria-expanded", isVisible);
+        });
+      });
+    </script>      
+      
+      
 </body>
 </html>
