@@ -1,21 +1,24 @@
 header {
-  background-color: rgb(194, 194, 194);
+  background-color: rgb(57, 98, 160);
+  text-align: center;
   padding: 10px 0;
+  position: relative;
+  font-family: sans-serif;
 }
 header nav {
   position: relative;
 }
 header nav .menu-toggle {
-  background-color: #a76d6d;
-  color: white;
+  background-color: #2599c7;
+  color: black;
   border: none;
-  font-size: 18px;
+  font-size: 20px;
   cursor: pointer;
   padding: 10px 15px;
   border-radius: 5px;
 }
 header nav .menu-toggle:hover {
-  background-color: rgb(186.1794871795, 140.8205128205, 140.8205128205);
+  background-color: rgb(58.8, 163.2, 204.6);
 }
 header nav ul {
   list-style: none;
@@ -26,7 +29,7 @@ header nav ul {
 }
 header nav ul li a {
   text-decoration: none;
-  color: black;
+  color: #fff;
   font-weight: bold;
 }
 header nav ul li a:hover {
@@ -39,15 +42,16 @@ header nav ul li a:hover {
   }
 }
 section {
-  background-color: #d6c9c9;
+  background-color: #48898b;
   padding: 2px;
   border-radius: 20px;
   text-align: center;
   margin-bottom: 20px;
+  margin-top: 10px;
 }
 section p {
   font-size: 24px;
-  color: black;
+  color: #fff;
 }
 
 @media (max-width: 768px) {
@@ -64,7 +68,7 @@ section p {
     top: 50px;
     left: 0;
     right: 0;
-    background-color: #a76d6d;
+    background-color: #2599c7;
     z-index: 1000;
     padding: 10px 0;
     text-align: center;
@@ -97,10 +101,43 @@ section p {
 }
 
 footer {
-  background-color: rgb(194, 194, 194);
+  background-color: rgb(57, 98, 160);
   text-align: center;
   padding: 10px 0;
   position: relative;
+}
+
+#werkervaring h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+#werkervaring ul {
+  list-style: disc;
+  list-style-position: inside;
+  padding-left: 0;
+  margin: 0;
+  text-align: center;
+}
+#werkervaring li {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #fff;
+}
+@media (max-width: 768px) {
+  #werkervaring ul {
+    padding-left: 15px;
+  }
+  #werkervaring li {
+    font-size: 16px;
+  }
+}
+@media (max-width: 1024px) {
+  #werkervaring ul {
+    padding-left: 18px;
+  }
+  #werkervaring li {
+    font-size: 18px;
+  }
 }
 
 #programeer-talen h2 {
@@ -109,20 +146,22 @@ footer {
 }
 #programeer-talen ul {
   list-style: disc;
-  padding-left: 20px;
+  list-style-position: inside;
+  padding-left: 0;
   margin: 0;
+  text-align: center;
 }
 #programeer-talen li {
   margin-bottom: 5px;
-  font-size: 16px;
-  list-style-position: outside;
+  font-size: 18px;
+  color: #fff;
 }
 @media (max-width: 768px) {
   #programeer-talen ul {
     padding-left: 15px;
   }
   #programeer-talen li {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 @media (max-width: 1024px) {
@@ -130,8 +169,41 @@ footer {
     padding-left: 18px;
   }
   #programeer-talen li {
-    font-size: 16px;
+    font-size: 18px;
   }
+}
+
+.projecten {
+  margin-top: 20px;
+}
+.projecten h3 {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+.projecten ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.projecten ul li {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #fff;
+}
+.projecten ul li .inline-description {
+  font-size: 13.6px;
+  color: rgb(41, 39, 39);
+  margin-top: 5px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.hidden {
+  display: none;
 }
 
 /*# sourceMappingURL=style.css.map */

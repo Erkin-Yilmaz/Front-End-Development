@@ -3,40 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
+    <meta name="description" content="Portfolio van Erkin Yilmaz, Software Developer in opleiding.">
+    <meta name="keywords" content="Portfolio, Software Developer, Erkin Yilmaz, Techniek College Rotterdam">
+    <meta name="author" content="Erkin Yilmaz">
+    <title>Portfolio van Erkin - Software Developer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <nav>
-          <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
-          <ul>
-            <li><a href="#over-mij">Over Mij</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#werkervaring">Werkervaring & Opleiding</a></li>
-            <li><a href="#programeer-talen">Programmeertalen</a></li>
-          </ul>
+            <button class="menu-toggle" aria-label="Toon menu" aria-expanded="false">Menu</button>
+            <ul class="menu">
+                <li><a href="#over-mij">Over Mij</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#werkervaring">Werkervaring & Opleiding</a></li>
+                <li><a href="#programeer-talen">Programmeertalen</a></li>
+            </ul>
         </nav>
-      </header>
-      
+    </header>
 
     <main>
+        <section id="intro">
+            <h1>Welkom op mijn Portfolio</h1>
+            <p>Hier vind je informatie over mij, mijn projecten en hoe je contact met mij kunt opnemen.</p>
+            </section>
+        
         <section id="over-mij">
             <h2>Over Mij</h2>
             <article>
-                <img src="img/4313e1a3-577d-4c6b-b6f1-6bb47f965e17(2).jpg" alt="Profielfoto">
-                <p>Hallo, welkom bij mijn Portfolio mijn naam is Erkin. <br>
-                Ik ben student software developer bij Techniek college Rotterdam. <br>
-                Ik ben 17 jaar oud en ik ben geboren in Nederland, zelf spreek ik Nederlands, Turks en Engels <br>
-                Hier vind je mijn contact gegevens en de projecten waaraan ik heb gewerkt </p>
+                <img src="img/4313e1a3-577d-4c6b-b6f1-6bb47f965e17(2).jpg" alt="Profielfoto van Erkin Yilmaz">
+                <p>Hallo, welkom bij mijn Portfolio. Mijn naam is Erkin. <br>
+                Ik ben student software developer bij Techniek College Rotterdam. <br>
+                Ik ben 17 jaar oud en geboren in Nederland. Ik spreek Nederlands, Turks en Engels. <br>
+                Hier vind je mijn contactgegevens en de projecten waaraan ik heb gewerkt.</p>
             </article>
         </section>
 
         <section id="contact">
             <h2>Contact</h2>
+            <p>Dagen: Ma t/m Vr</p>
             <p>Email: yilmazerkinumut@gmail.com</p>
             <p>Telefoonnummer: 0621319991</p>
-            <p>Github:  <a href="https://github.com/Erkin-Yilmaz">Mijn Github</a></p>
+            <p>GitHub: <a href="https://github.com/Erkin-Yilmaz">Mijn GitHub</a></p>
         </section>
 
         <section id="werkervaring">
@@ -47,32 +55,35 @@
             </article>
             <article class="opleiding">
                 <h3>Opleiding</h3>
-                <p>
-                    <li>Rotterdam Vakcollege De Hef 2020 - jun 2024 diploma behaald</li>
-                    <li>Techniek College Rotterdam MBO-4 sep 2024 - Heden</li>
-                </p>
-             </article>
-
-            <article class="projecte">
+                <ul>
+                    <li>Rotterdam Vakcollege De Hef (2020 - jun 2024) - Diploma behaald</li>
+                    <li>Techniek College Rotterdam MBO-4 (sep 2024 - heden)</li>
+                </ul>
+            </article>
+            <article class="projecten">
                 <h3>Projecten</h3>
-                <p>
-                    <li>Webshop CRUD</li>
-                    <li>login en registratiepagina</li>
-                    
-                </p>
+                <ul>
+                    <li>
+                        Webshop CRUD
+                        <p class="inline-description">Een CRUD-webshop waar gebruikers producten kunnen beheren.</p>
+                    </li>
+                    <li>
+                        Login en registratiepagina
+                        <p class="inline-description">Een pagina met login- en registratiefunctionaliteit voor meerdere gebruikers.</p>
+                    </li>
+                </ul>
+            </article>
         </section>
-
 
         <section id="programeer-talen">
             <h2>Programmeertalen</h2>
-        
-
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>PHP</li>
-            <li>MySQL</li>
-        
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>PHP</li>
+                <li>MySQL</li>
+            </ul>
         </section>
     </main>
 
@@ -80,22 +91,6 @@
         <p>© 2025 Mijn Portfolio</p>
     </footer>
 
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const menuToggle = document.querySelector(".menu-toggle");
-        const navMenu = document.querySelector("nav ul");
-      
-        // Start hidden
-        navMenu.classList.add("hidden");
-      
-        menuToggle.addEventListener("click", function () {
-          const isVisible = navMenu.classList.toggle("active");
-          navMenu.classList.toggle("hidden", !isVisible); // hide if not active
-          menuToggle.setAttribute("aria-expanded", isVisible);
-        });
-      });
-    </script>      
-      
-      
+    <script src="script.js"></script>
 </body>
 </html>
