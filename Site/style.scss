@@ -1,15 +1,18 @@
-// Variabelen voor kleuren
+// =====================
+// Kleuren en tekstgroottes
+// =====================
 $primary-color: #2599c7;
 $secondary-color: #48898b;
 $background-color: rgb(57, 98, 160);
-$text-color: #fff; // Change text color to white for better contrast
+$text-color: #fff; // Witte tekst voor beter contrast
 
-// Variabelen voor tekstgroottes
 $font-size-large: 20px;
 $font-size-medium: 18px;
 $font-size-small: 16px;
 
-// Algemene stijlen
+// =====================
+// Header en navigatie
+// =====================
 header {
   background-color: $background-color;
   text-align: center;
@@ -26,7 +29,7 @@ header {
       border: none;
       font-size: $font-size-large;
       cursor: pointer;
-      padding: 10px 15px;
+      
       border-radius: 5px;
 
       &:hover {
@@ -54,14 +57,18 @@ header {
   }
 }
 
-// Verberg de toggle knop op grotere schermen
+// =====================
+// Menu toggle verbergen op desktop
+// =====================
 @media (min-width: 769px) {
   .menu-toggle {
     display: none;
   }
 }
 
-// Standaard secties
+// =====================
+// Algemene secties
+// =====================
 section {
   background-color: $secondary-color;
   padding: 2px;
@@ -72,11 +79,13 @@ section {
 
   p {
     font-size: 24px;
-    color: $text-color; // uses improved contrast color
+    color: $text-color;
   }
 }
 
-// Media Queries - mobiel gedrag
+// =====================
+// Mobiele navigatie
+// =====================
 @media (max-width: 768px) {
   nav {
     .menu-toggle {
@@ -113,7 +122,9 @@ section {
   }
 }
 
+// =====================
 // Over Mij sectie
+// =====================
 #over-mij {
   article {
     display: flex;
@@ -135,7 +146,9 @@ section {
   }
 }
 
+// =====================
 // Footer
+// =====================
 footer {
   background-color: $background-color;
   text-align: center;
@@ -143,7 +156,9 @@ footer {
   position: relative;
 }
 
+// =====================
 // Werkervaring sectie
+// =====================
 #werkervaring {
   h2 {
     text-align: center;
@@ -152,56 +167,14 @@ footer {
 
   ul {
     list-style: disc;
-    list-style-position: inside; // Align dots with text
-    padding-left: 0; // Remove unnecessary padding
+    list-style-position: inside; // Punten binnen de tekst
+    padding-left: 0;
     margin: 0;
-    text-align: center; // Center-align the text and dots
+    text-align: center; // Tekst en punten centreren
   }
 
   li {
     margin-bottom: 10px;
-    font-size: $font-size-medium;
-    color: $text-color; // uses improved contrast color
-  }
-
-  @media (max-width: 768px) {
-    ul {
-      padding-left: 15px;
-    }
-
-    li {
-      font-size: $font-size-small;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    ul {
-      padding-left: 18px;
-    }
-
-    li {
-      font-size: $font-size-medium;
-    }
-  }
-}
-
-// Programmeertalen sectie
-#programeer-talen {
-  h2 {
-    text-align: center;
-    margin-bottom: 10px;
-  }
-
-  ul {
-    list-style: disc;
-    list-style-position: inside; // Align dots with text
-    padding-left: 0; // Remove unnecessary padding
-    margin: 0;
-    text-align: center; // Center-align the text and dots
-  }
-
-  li {
-    margin-bottom: 5px;
     font-size: $font-size-medium;
     color: $text-color;
   }
@@ -214,6 +187,13 @@ footer {
     li {
       font-size: $font-size-small;
     }
+
+    // =====================
+    // Hidden class voor menu toggle  
+    // =====================
+    .hidden {
+        display: none;
+          }
   }
 
   @media (max-width: 1024px) {
@@ -227,7 +207,56 @@ footer {
   }
 }
 
+// =====================
+// Programmeertalen sectie
+// =====================
+#programmeertalen {
+
+  h2 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+
+  ul {
+    list-style: none; // Remove bullets here!
+    padding-left: 0;
+    margin: 0;
+    text-align: center;
+  }
+
+  li {
+    margin-bottom: 5px;
+    font-size: $font-size-medium;
+    color: $text-color;
+    // Remove list-style: none; from here
+  }
+}
+
+  @media (max-width: 768px) {
+    ul {
+      padding-left: 15px;
+    }
+
+    li {
+      font-size: $font-size-small;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    ul {
+      padding-left: 18px;
+    }
+
+    li {
+      font-size: $font-size-medium;
+    }
+  }
+
+
+// =====================
 // Projecten sectie
+// =====================
 .projecten {
   margin-top: 20px;
 
@@ -235,7 +264,7 @@ footer {
     text-align: center;
     font-size: $font-size-large;
     margin-bottom: 15px;
-    color: $text-color; // uses improved contrast color
+    color: $text-color;
   }
 
   ul {
@@ -246,24 +275,21 @@ footer {
     li {
       margin-bottom: 10px;
       font-size: $font-size-medium;
-      color: $text-color; // uses improved contrast color
+      color: $text-color;
 
       .inline-description {
-        font-size: $font-size-small * 0.85; // Make the description smaller (85% of $font-size-small)
+        font-size: 12px; // Kleinere tekst voor beschrijving
         color: rgb(41, 39, 39);
         margin-top: 5px;
       }
     }
   }
 }
-// Smooth scrolling
+
+// =====================
+// Soepele scroll voor ankerlinks
+// =====================
 html {
   scroll-behavior: smooth;
 }
-
-// Hidden class for menu toggle
-.hidden {
-  display: none;
-}
-
 

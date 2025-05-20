@@ -14,7 +14,6 @@ header nav .menu-toggle {
   border: none;
   font-size: 20px;
   cursor: pointer;
-  padding: 10px 15px;
   border-radius: 5px;
 }
 header nav .menu-toggle:hover {
@@ -130,6 +129,9 @@ footer {
   #werkervaring li {
     font-size: 16px;
   }
+  #werkervaring .hidden {
+    display: none;
+  }
 }
 @media (max-width: 1024px) {
   #werkervaring ul {
@@ -140,39 +142,38 @@ footer {
   }
 }
 
-#programeer-talen h2 {
+#programmeertalen h2 {
   text-align: center;
   margin-bottom: 10px;
 }
-#programeer-talen ul {
-  list-style: disc;
-  list-style-position: inside;
+#programmeertalen ul {
+  list-style: none;
   padding-left: 0;
   margin: 0;
   text-align: center;
 }
-#programeer-talen li {
+#programmeertalen li {
   margin-bottom: 5px;
   font-size: 18px;
   color: #fff;
 }
+
 @media (max-width: 768px) {
-  #programeer-talen ul {
+  ul {
     padding-left: 15px;
   }
-  #programeer-talen li {
+  li {
     font-size: 16px;
   }
 }
 @media (max-width: 1024px) {
-  #programeer-talen ul {
+  ul {
     padding-left: 18px;
   }
-  #programeer-talen li {
+  li {
     font-size: 18px;
   }
 }
-
 .projecten {
   margin-top: 20px;
 }
@@ -193,17 +194,13 @@ footer {
   color: #fff;
 }
 .projecten ul li .inline-description {
-  font-size: 13.6px;
+  font-size: 12px;
   color: rgb(41, 39, 39);
   margin-top: 5px;
 }
 
 html {
   scroll-behavior: smooth;
-}
-
-.hidden {
-  display: none;
 }
 
 /*# sourceMappingURL=style.css.map */
