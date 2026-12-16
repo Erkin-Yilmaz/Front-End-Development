@@ -1,27 +1,37 @@
-// Smooth scroll functionaliteit voor navigatielinks
-document.querySelectorAll('nav ul li a').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault(); // Voorkom standaard gedrag van de link
-        const targetId = this.getAttribute('href').substring(1); // Haal het doel-ID op
-        const targetElement = document.getElementById(targetId);
+const toggle = document.querySelector(".menu-toggle");
+const menu = document.querySelector(".menu");
 
-        if (targetElement) {
-            targetElement.scrollIntoView({
-                behavior: 'smooth', // Soepele scroll-animatie
-                block: 'start' // Scroll naar het begin van de sectie
-            });
-        }
+toggle.addEventListener("click", () => {
+    const isOpen = menu.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Verberg menu" : "Toon menu");
+});
+
+menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+        menu.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Toon menu");
     });
 });
 
-// Menu toggle functionaliteit voor mobiel
-document.addEventListener("DOMContentLoaded", function () {
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navMenu = document.querySelector("nav ul");
+const sections = document.querySelectorAll("main section[id]");
+const links = document.querySelectorAll(".menu a");
 
-    menuToggle.addEventListener("click", function () {
-        const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-        menuToggle.setAttribute("aria-expanded", !isExpanded);
-        navMenu.classList.toggle("hidden"); // Toon of verberg het menu
-    });
-});
+const observer = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                links.forEach((link) => {
+                    link.classList.toggle(
+                        "is-active",
+                        link.getAttribute("href") === "#" + entry.target.id
+                    );
+                });
+            }
+        });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+);
+
+sections.forEach((section) => observer.observe(section));
